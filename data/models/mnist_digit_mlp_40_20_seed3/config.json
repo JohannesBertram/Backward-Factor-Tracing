@@ -1,0 +1,26 @@
+{
+  "arch": "SimpleMLP",
+  "arch_kwargs": {
+    "input_dim": 784,
+    "hidden_dims": [
+      40,
+      20
+    ],
+    "output_dim": 10
+  },
+  "dataset": "MNIST",
+  "dataset_kwargs": {
+    "batch_size": 64,
+    "root": "../data/"
+  },
+  "label_transform": "identity",
+  "analysis_layer_indices": [
+    2,
+    4,
+    6
+  ],
+  "n_per_class": 1000,
+  "input_side": 28,
+  "seed": 3,
+  "description": "SimpleMLP 784->40->20->10 on MNIST digit classification, seed 3"
+}

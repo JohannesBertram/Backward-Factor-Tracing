@@ -1,0 +1,12 @@
+{
+ "geometry.sil": 0.6652191506124896,
+ "geometry.sil_coarse": null,
+ "ood.cent_far": 0.7951107068704852,
+ "ood.cent_id": 0.9388798418172063,
+ "ood.cent_near": 0.8290942966916466,
+ "ood.collapse_far": 0.9517466219596977,
+ "ood.collapse_id": 0.5908741962251748,
+ "ood.collapse_near": 0.7771712690176183,
+ "support_overlap.null_mean": 0.5836953314244747,
+ "support_overlap.observed": 0.737423300743103
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Explorer · Backward Factor Tracing</title>
+<meta name="description" content="Click through the factor tree that Backward Factor Tracing finds in a neural network, from the output down to the input.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Circuit Explorer · Backward Factor Tracing">
+<meta property="og:image" content="https://johannesbertram.github.io/Backward-Factor-Tracing/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/explorer.css?v=4">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/>
+        <circle cx="19" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/>
+        <path d="M6.9 11 17 5.8M7 12.6l9.9 5.1M20.2 7 18 10.4"/>
+      </svg>
+    </span>
+    <span>Backward Factor Tracing</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a class="opt" href="index.html#idea">The idea</a>
+    <a class="opt" href="index.html#walkthrough">Walkthrough</a>
+    <a class="here" href="explorer.html">Explorer</a>
+  </nav>
+</header>
+
+<section class="x-head">
+  <div class="x-title">
+    <h1 id="modelTitle">Circuit Explorer</h1>
+    <p id="modelSub">Click through the factor tree of a model, from its output down to its input.</p>
+  </div>
+  <nav class="models" id="modelNav" aria-label="Select a model"></nav>
+  <a class="x-story hidden" id="storyLink" href="index.html#walkthrough">New here? Take the walkthrough first &rarr;</a>
+  <button class="ghost" id="helpBtn" title="How to read this" aria-label="How to read this">?</button>
+  <div class="x-intro" id="modelIntro"></div>
+</section>
+
+<div id="help" class="help hidden">
+  <div class="help-inner" role="dialog" aria-modal="true" aria-label="How to read this">
+    <button class="help-close" id="helpClose" aria-label="Close">&times;</button>
+    <h2>How to read this</h2>
+    <p>Backward Factor Tracing takes a network apart from the <em>output</em> backward. At each layer it groups the connections that are busy on the same images into <strong>factors</strong>; every factor is then traced one layer further back, where it splits into finer ones. The result is a tree, and this page lets you walk it.</p>
+    <ul>
+      <li><strong>Top stimuli</strong>: the images that load most on the factor. The quickest way to see what it responds to.</li>
+      <li><strong>Weighted average</strong>: all images averaged, each weighted by how much it loads on the factor.</li>
+      <li><strong>Connections</strong>: the weights the factor uses. For a small layer they are drawn as a graph (inputs on the left); for a layer that reads the image, as the pixels it listens to.</li>
+      <li><strong>Class profile</strong>: which classes the factor&rsquo;s images belong to.</li>
+      <li><strong>Share</strong>: how much of its node&rsquo;s signal the factor accounts for.</li>
+    </ul>
+    <p>Click a factor to go down into the factors it splits into. The panel on the left shows where you are in the network and which path led there. The breadcrumb, or <kbd>Backspace</kbd>, takes you back up.</p>
+  </div>
+</div>
+
+<main class="layout" id="layout" hidden>
+  <aside class="net-panel">
+    <div class="panel-head">
+      <h2>Network</h2>
+      <span class="hint">output &rarr; input</span>
+    </div>
+    <div class="net-stack" id="netStack"></div>
+  </aside>
+
+  <section class="main-panel">
+    <div class="crumbs" id="crumbs"></div>
+    <div class="node-head" id="nodeHead"></div>
+    <div class="factor-grid" id="factorGrid"></div>
+  </section>
+</main>
+
+<div class="splash" id="splash">
+  <div class="spinner"></div>
+  <p>Loading&hellip;</p>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+
+<footer class="foot">
+  <span>Backward Factor Tracing &middot; circuit explorer</span>
+  <span id="footMeta"></span>
+</footer>
+
+<script src="assets/explorer.js?v=4"></script>
+</body>
+</html>

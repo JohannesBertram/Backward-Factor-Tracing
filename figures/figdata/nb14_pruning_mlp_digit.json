@@ -1,0 +1,24 @@
+{
+ "class_names": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9"
+ ],
+ "experiment": "mlp_digit_pruning",
+ "frac_stat": 0.2,
+ "n_classes": 10,
+ "n_obs": 10,
+ "n_seeds": 1,
+ "p_target_vs_bystander": 0.001953125,
+ "p_top_vs_bft_bottom_auc_t": 4.774924901380729e-18,
+ "p_top_vs_bft_bottom_auc_wilcoxon": 0.001953125,
+ "p_top_vs_random_auc_t": 9.455233972621886e-16,
+ "p_top_vs_random_auc_wilcoxon": 0.001953125
+}

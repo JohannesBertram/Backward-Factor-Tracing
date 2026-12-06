@@ -1,0 +1,29 @@
+{
+  "arch": "SmallCNN",
+  "arch_kwargs": {
+    "channels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "fc_dim": 128,
+    "n_classes": 10,
+    "global_pool": true
+  },
+  "dataset": "CIFAR10",
+  "dataset_kwargs": {
+    "batch_size": 128,
+    "root": "../data/"
+  },
+  "label_transform": "identity",
+  "analysis_layer_indices": [
+    2,
+    4,
+    6
+  ],
+  "n_per_class": 1000,
+  "input_side": 28,
+  "seed": 2,
+  "description": "SmallCNN on CIFAR-10, seed 2"
+}

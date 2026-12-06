@@ -1,0 +1,119 @@
+/* Shared tokens and chrome of the BFT site (story page and explorer).
+ * Colors that carry meaning (even, odd, 0, 4, removed) are defined once here;
+ * the canvas figures read them from these variables at draw time. */
+
+:root {
+  --bg: #0b0c10;
+  --bg-2: #101218;
+  --panel: #15171e;
+  --panel-2: #1b1e27;
+  --border: #272a35;
+  --border-2: #363a48;
+  --text: #e9ebf1;
+  --text-2: #c5cad6;
+  --muted: #979eae;
+  --faint: #646a7b;
+
+  /* meaning */
+  --even: #5b9be6;      /* the even circuit, and its 0 branch */
+  --zero: #4f8ff0;
+  --four: #63d2ea;      /* the lighter shade of the even hue */
+  --odd: #ee6677;
+  --trace: #4cc38a;     /* the backward step */
+  --cut: #e3c54a;       /* removed weights */
+  --wire: #aab2c5;      /* a weight nobody has claimed yet */
+
+  --accent: #4fd1c5;
+  --accent-dim: #1f5b56;
+
+  --radius: 12px;
+  --shadow: 0 10px 34px rgba(0, 0, 0, .5);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, "Bitstream Charter", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --nav-h: 56px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -.01em; }
+button { font-family: inherit; font-size: inherit; line-height: inherit; }
+.hidden { display: none !important; }
+[id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
+.crisp { image-rendering: pixelated; }
+
+/* ── navigation ──────────────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 22px;
+  background: rgba(11, 12, 16, .86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav .brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text); font-weight: 650; font-size: 15px; white-space: nowrap;
+}
+.nav .brand:hover { text-decoration: none; }
+.nav .logo {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: grid; place-items: center;
+  color: var(--accent); background: var(--accent-dim); border: 1px solid #2b6d67;
+  flex: none;
+}
+.nav .links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+.nav .links a {
+  color: var(--muted); font-size: 14px; padding: 6px 11px; border-radius: 8px;
+  white-space: nowrap;
+}
+.nav .links a:hover { color: var(--text); background: var(--panel); text-decoration: none; }
+.nav .links a.here { color: var(--text); }
+.nav .links a.cta {
+  color: #06201d; background: var(--accent); font-weight: 620; margin-left: 6px;
+}
+.nav .links a.cta:hover { background: #6fe0d5; }
+
+@media (max-width: 560px) {
+  .nav { padding: 0 14px; gap: 8px; }
+  .nav .brand span.long { display: none; }
+  .nav .links a.opt { display: none; }
+}
+
+/* ── footer ──────────────────────────────────────────────── */
+.foot {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 18px 24px; color: var(--faint); font-size: 12.5px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── small shared pieces ─────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border-radius: 10px; padding: 10px 18px; font-size: 15px; font-weight: 620;
+  border: 1px solid var(--border-2); background: var(--panel); color: var(--text);
+  cursor: pointer; transition: border-color .14s ease, background .14s ease, transform .1s ease;
+}
+.btn:hover { border-color: var(--muted); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #06201d; }
+.btn.primary:hover { background: #6fe0d5; border-color: #6fe0d5; transform: translateY(-1px); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

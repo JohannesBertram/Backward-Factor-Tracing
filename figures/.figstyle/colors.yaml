@@ -1,0 +1,78 @@
+# Semantic color map — single source of truth for the whole paper.
+# Every figure script resolves colors via figstyle.color("<component>").
+# Values: palette names (blue, red, green, yellow, cyan, purple, grey) or hex.
+#
+# Assignment rationale
+#   blue / red   are RESERVED for the even/odd running example (the paper's most
+#                frequent visual: MLP 8x4, and ViT-MNIST). Sub-classes (digits)
+#                are shades within the parent class hue.
+#   purple       is BFT itself — the protagonist in every method comparison.
+#   grey         means "context, not contender" (random / chance baselines).
+components:
+  # ── the method and its ablation / attribution competitors ────────────────
+  ours: purple            # BFT (bft_top / algo_top); also the sequential-map
+                          # hue for BFT loadings where classes have no color
+                          # of their own (10-digit MLP, CNN, ViT)
+  bft_bottom: cyan        # BFT least-important control — variant of ours
+  magnitude: yellow       # weight-magnitude pruning baseline
+  taylor: green           # Taylor / gradient x input baseline
+  lrp: '#EE7733'          # orange (Tol vibrant) — LRP edge-relevance pruning baseline
+  random: grey            # random pruning baseline; also the random-rank
+                          # reconstruction floor and the shuffled-label null
+
+  # ── validation figures: what BFT is measured against ─────────────────────
+  # One hue for "a control that is not BFT", one for "a bound BFT cannot beat
+  # by construction". Several controls in one panel are separated by tint().
+  baseline: '#332288'     # indigo — raw activations, activation-only NMF,
+                          # IG / Saliency / input-magnitude attribution
+  ceiling: '#999933'      # olive — exact injection, rank-matched SVD
+
+  # ── even/odd running example: class identity ─────────────────────────────
+  even: blue
+  odd: red
+  # sub-class (digit) shades are derived from the parent hue in the figure code:
+  # digits 0 / 4 = dark / light blue, digits 1 / 3 = dark / light red
+
+  # ── circuit polarity inside scaffold graphs ──────────────────────────────
+  # Excitatory edges take the class hue; inhibitory edges are drawn dark grey
+  # and dashed, so the sign is readable independently of the class color.
+  inhibitory: '#444444'
+
+  # ── CNN / CIFAR-10 circuit figures ───────────────────────────────────────
+  # CIFAR classes get no colors of their own (ten of them, and the images
+  # carry the identity); one accent marks the exception worth seeing.
+  cross_class: '#CC6677'  # rose — a sub-factor whose top images come from a
+                          # class other than its circuit's (a confusion group)
+
+  # ── per-class identity in the embedding / mean-fingerprint panels ────────
+  # Ten classes (MNIST digits, CIFAR-10 categories) need ten distinguishable
+  # hues: Paul Tol "muted" without its pale-grey "bad data" entry, plus brown.
+  # A separate axis of meaning from the method and condition colors, used only
+  # where a dot or a tick label stands for one class. `class_colors()` in
+  # src/paper_figures.py resolves class i to class_<i mod 10>.
+  class_0: '#CC6677'      # rose
+  class_1: '#332288'      # indigo
+  class_2: '#DDCC77'      # sand
+  class_3: '#117733'      # green
+  class_4: '#88CCEE'      # cyan
+  class_5: '#882255'      # wine
+  class_6: '#44AA99'      # teal
+  class_7: '#999933'      # olive
+  class_8: '#AA4499'      # purple
+  class_9: '#661100'      # brown
+
+  # ── stimulus conditions in the fingerprint / OOD figures ─────────────────
+  # A second axis of meaning (which data a stimulus came from), so these are
+  # taken from Paul Tol "muted" and stay clear of the class and method hues.
+  id_data: '#333333'      # in-distribution, where one neutral hue is needed
+                          # (nb01/nb02 usually color ID by class instead)
+  near_ood: '#44AA99'     # teal — held-out digits (nb01), Fashion-MNIST (nb02)
+  far_ood: '#882255'      # wine — synthetic far-OOD stimuli
+  object_only: '#DDCC77'  # sand — object-only images (background grayed out) on the
+                          # background-removal slides, next to near_ood for bubbles
+
+  # ── forward factor trace (FFT) slides, experiments/fft_projective_fields ──
+  # The backward trace keeps the green of the method slides' trace arrows;
+  # the forward trace (projective field) gets its own hue.
+  fft: '#EE7733'          # orange (Tol vibrant); shares its hex with lrp, which
+                          # never appears on the same slide

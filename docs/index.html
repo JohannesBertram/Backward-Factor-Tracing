@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backward Factor Tracing</title>
+<meta name="description" content="Backward Factor Tracing takes a neural network apart into circuits: groups of connections that work together on similar inputs. An interactive walkthrough on a network small enough to draw in full.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- link previews -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Backward Factor Tracing">
+<meta property="og:description" content="What determines a network's decision? An interactive walkthrough of Backward Factor Tracing, which takes a neural network apart into circuits that explain how it works.">
+<meta property="og:url" content="https://johannesbertram.github.io/Backward-Factor-Tracing/">
+<meta property="og:image" content="https://johannesbertram.github.io/Backward-Factor-Tracing/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://johannesbertram.github.io/Backward-Factor-Tracing/assets/preview.png">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/story.css?v=4">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/>
+        <circle cx="19" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/>
+        <path d="M6.9 11 17 5.8M7 12.6l9.9 5.1M20.2 7 18 10.4"/>
+      </svg>
+    </span>
+    <span>Backward Factor Tracing</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a class="opt" href="#idea">The idea</a>
+    <a class="opt" href="#walkthrough">Walkthrough</a>
+    <a class="opt" href="#paper">Paper</a>
+    <a class="cta" href="explorer.html">Explorer</a>
+  </nav>
+</header>
+
+<!-- ── hero ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Backward Factor Tracing</p>
+    <h1>What determines a network&rsquo;s decision?</h1>
+    <p class="byline">Johannes Bertram &middot; Luciano Dyballa</p>
+    <p class="lede">A trained neural network is a large table of numbers that works, but nobody understands how. Backward Factor Tracing starts at a decision and follows it back through the network that produced it. What comes out are modular circuits that explain how the network works.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#walkthrough">Start the walkthrough</a>
+      <a class="btn" href="explorer.html">Open the explorer</a>
+      <!-- TODO: the arXiv link: set href and remove aria-disabled, the title, the "pending" class and the "soon" tag (here and in #paper) -->
+      <a class="btn pending" aria-disabled="true" title="The link follows once the paper is on arXiv">Paper on arXiv <span class="soon">soon</span></a>
+    </div>
+  </div>
+  <figure class="hero-figure" aria-label="A small neural network with one circuit after another lighting up">
+    <canvas id="heroNet" width="800" height="450"></canvas>
+    <figcaption id="heroCaption">&nbsp;</figcaption>
+  </figure>
+</section>
+
+<!-- ── the idea ─────────────────────────────────────────────────────────── -->
+<section class="prose" id="idea">
+  <h2>The problem</h2>
+  <p>Neural networks are not programmed. They are trained, and what training leaves behind is a set of numbers describing the <strong>connections</strong> between two units. A small network has thousands of them, a large one billions. Nothing in the connections says which of them work together, or what they are for.</p>
+  <p>So we can watch what goes into a network and what comes out, and still not know how it gets from one to the other. If we want to trust a network, fix it, or learn from it, we need to understand how these connections give rise to decisions.</p>
+
+  <h2>The idea</h2>
+  <p>Backward Factor Tracing (BFT) takes a network apart from the decision backward. At each layer it asks the same question: <em>which connections carried the signal, and for which inputs?</em> Connections that are busy together on the same inputs are grouped into a <strong>factor</strong>. Each factor is then followed one layer further back, where it may split into finer ones, until the trace arrives at the input.</p>
+  <p>The results are <strong>circuits</strong>, groups of connections in the network that work together on similar inputs. The walkthrough below builds one circuit step by step, showing how a small network classifies digits into even and odd.</p>
+</section>
+
+<!-- ── the walkthrough ──────────────────────────────────────────────────── -->
+<section class="walk-head" id="walkthrough">
+  <p class="eyebrow">Walkthrough</p>
+  <h2>One circuit, from the decision back to the inputs</h2>
+  <p>Scroll to move through the steps. The figure stays in place and can be played with at every step.</p>
+</section>
+
+<section class="walk" id="walk">
+  <div class="stage" id="stage">
+    <div class="figure">
+      <canvas id="net" width="800" height="450" role="img" aria-label="The network: an input image, two hidden layers, and two outputs, even and odd. Lines are connections."></canvas>
+      <div class="legend" id="legend" aria-hidden="true">
+        <span><i class="ln solid"></i>excites</span>
+        <span><i class="ln dashed"></i>inhibits</span>
+      </div>
+      <div class="panel" id="panel"><p class="loading">Loading the network&hellip;</p></div>
+    </div>
+  </div>
+
+  <div class="steps" id="steps">
+    <article class="step" data-step="run">
+      <div class="card">
+        <p class="step-n">Step 1</p>
+        <h3>A network small enough to draw</h3>
+        <p>This network looks at a handwritten digit and answers one question: is it even or odd? It was trained on four digits only: 0, 1, 3 and 4.</p>
+        <p>Every line in the figure is a connection; a brighter, thicker line is a stronger one. <strong>Click a digit</strong> under the figure to send it through.</p>
+        <p>You can watch it work and still not see how. Nothing in this picture says which connections belong together.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="factors">
+      <div class="card">
+        <p class="step-n">Step 2</p>
+        <h3>Start at the decision</h3>
+        <p>BFT begins at the output, where the decision is made. Whenever an image passes through, some of the connections into the output carry a strong signal and others almost none. BFT looks at many images and asks which connections are busy on the same ones. Each such group is a <strong>factor</strong>.</p>
+        <p>Here it finds two. A factor is always two things at once: a set of connections, drawn on the network, and the images that use them, shown under the figure. Solid lines excite the unit they lead to, dashed lines inhibit it.</p>
+        <p>One factor&rsquo;s images are the <span class="c-even">0s and 4s</span>, the other&rsquo;s are the <span class="c-odd">1s and 3s</span>, although BFT was never told which digit is which. <strong>Hover a factor</strong> to see it alone.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="split">
+      <div class="card">
+        <p class="step-n">Step 3</p>
+        <h3>Trace it one layer back</h3>
+        <p>Now follow one factor backward. Take the <span class="c-even">even</span> one and ask the same question one layer earlier, but only for its own images: which connections are busy together?</p>
+        <p>The answer comes in two parts. One set of connections is used mostly by <span class="c-zero">0s</span>, the other mostly by <span class="c-four">4s</span>. The network was only ever asked to say &ldquo;even&rdquo; or &ldquo;odd&rdquo;. Nobody asked it to tell a 0 from a 4, yet inside it handles them through different connections.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="input">
+      <div class="card">
+        <p class="step-n">Step 4</p>
+        <h3>&hellip;and on to the input</h3>
+        <p>One more step back and the trace reaches the input. Here the connections start at pixels, so a factor can be shown as a picture: the pixels it listens to.</p>
+        <p>The <span class="c-zero">0 branch</span> breaks into ring shapes: round, narrow, slanted. The <span class="c-four">4 branch</span> breaks into the ways a 4 is written, plus one ring it shares with the 0s. <strong>Hover a tile</strong> to see its connections in the figure.</p>
+        <p>Followed from the input to the decision, this is a <strong>circuit</strong>: a group of images together with the connections that carry them through the network. Doing the same for every factor gives the circuits of the whole network.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="cut">
+      <div class="card">
+        <p class="step-n">Step 5</p>
+        <h3>Is the circuit real? Delete it</h3>
+        <p>So far this is a description, and a description can be wrong. The test is to intervene: take the connections from the input that the <span class="c-zero">0 circuit</span> relies on most, <span data-n="cutpct">5</span>% of them, and remove them. They are drawn in <span class="c-cut">yellow</span>, and the input shows where they start: on the ring a 0 is drawn on.</p>
+        <p>The <span class="c-zero">0s</span> break: the network now gets only about 60% of them right, where it used to get almost all. The <span class="c-four">4s</span>, which are even as well, lose only a little, and the odd digits nothing. Removing the same number of randomly chosen connections changes nothing.</p>
+        <p>Switch to the <span class="c-four">4 circuit</span> and it is the 4s that fail, along with some 0s. The trace showed why: the 4 circuit runs through units that the 0s also need. <strong>Move the slider</strong> to see how the damage grows, and <strong>click a digit</strong> to send it through the damaged network.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── what next ────────────────────────────────────────────────────────── -->
+<section class="outro" id="explore">
+  <p class="eyebrow">Your turn</p>
+  <h2>That was one path through one small network</h2>
+  <p>This model has an odd circuit as well, where the 1s and the 3s only come apart at the first layer, and every factor in it comes with its own images. The explorer lets you click through all circuits, from the two output factors down to the input.</p>
+  <p>It also holds the circuits of the four other networks of the paper: an MLP on all ten digits, a small vision transformer, a convolutional network on CIFAR-10 and a SqueezeNet on ImageNet.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="explorer.html">Open the explorer</a>
+    <a class="btn" href="#walkthrough">Back to the start</a>
+  </div>
+</section>
+
+<!-- ── paper and code ───────────────────────────────────────────────────── -->
+<section class="cite" id="paper">
+  <p class="eyebrow">Paper and code</p>
+  <h2><a class="paper-title pending" aria-disabled="true" title="The link follows once the paper is on arXiv">Discovering Circuits by Factorizing Weight&ndash;Activation Products</a></h2>
+  <p class="paper-authors">Johannes Bertram &middot; Luciano Dyballa</p>
+  <div class="hero-actions">
+    <!-- TODO: the arXiv link: set href and remove aria-disabled, the title, the "pending" class and the "soon" tag -->
+    <a class="btn pending" aria-disabled="true" title="The link follows once the paper is on arXiv">Paper on arXiv <span class="soon">soon</span></a>
+    <a class="btn" href="https://github.com/JohannesBertram/Backward-Factor-Tracing">Code on GitHub</a>
+  </div>
+  <div class="bib">
+    <div class="bib-head">
+      <span>BibTeX</span>
+      <button type="button" class="bib-copy" id="bibCopy">Copy</button>
+    </div>
+<pre id="bibtex">@inproceedings{bertram2027discovering,
+  title     = {Discovering Circuits by Factorizing Weight--Activation Products},
+  author    = {Bertram, Johannes and Dyballa, Luciano},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Backward Factor Tracing &middot; Johannes Bertram, Luciano Dyballa</span>
+  <span>A walkthrough on a small network trained on the MNIST digits 0, 1, 3 and 4</span>
+</footer>
+
+<script src="assets/net.js?v=4"></script>
+<script src="assets/story.js?v=4"></script>
+</body>
+</html>

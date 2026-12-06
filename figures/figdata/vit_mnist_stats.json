@@ -1,0 +1,10 @@
+{
+ "geometry.sil": 0.1474984001532161,
+ "geometry.sil_coarse": 0.2175309657500309,
+ "ood.cent_far": 0.7380135471161279,
+ "ood.cent_id": 0.584858439182762,
+ "ood.cent_near": 0.8526980183604018,
+ "ood.collapse_far": 0.9638960220992564,
+ "ood.collapse_id": 0.4706733917166273,
+ "ood.collapse_near": 0.7429258729348345
+}

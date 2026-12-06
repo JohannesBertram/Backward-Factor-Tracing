@@ -1,0 +1,12 @@
+{
+ "class_mix.chance_coarse": 0.125,
+ "class_mix.chance_fine": 0.0625,
+ "class_mix.n_ge": 1,
+ "class_mix.n_pairings": 2027025,
+ "class_mix.null_max": 0.5727630046257806,
+ "class_mix.null_mean": 0.45889650746759914,
+ "class_mix.p_pairing": 4.9333382666716e-07,
+ "class_mix.purity_coarse": 0.5727630046257806,
+ "class_mix.purity_fine": 0.4097523553048825,
+ "class_mix.split_weighted": 0.2823234438984755
+}

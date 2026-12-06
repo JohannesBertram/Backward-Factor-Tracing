@@ -1,0 +1,21 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# datasets, caches and run outputs; the trained checkpoints in data/models/ are kept
+data/*
+!data/models/
+logs/*.log
+
+# figure previews (written by figstyle.save_fig)
+figures/preview/
+figures/appendix/preview/
+figures/paper/preview/

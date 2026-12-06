@@ -1,0 +1,16 @@
+{
+  "arch": "TinyViT",
+  "arch_kwargs": {
+    "embed_dim": 32,
+    "n_heads": 2,
+    "ffn_dim": 64,
+    "n_classes": 2
+  },
+  "dataset": "MNIST",
+  "dataset_kwargs": {
+    "root": "../data/",
+    "batch_size": 64
+  },
+  "label_transform": "even_odd",
+  "description": "TinyViT on MNIST even/odd (seed 2)"
+}

@@ -1,0 +1,14 @@
+# Exact versions of the environment in which the release was checked (Python 3.13).
+# requirements.txt holds the lower bounds; install this file to reproduce the committed results:
+#   pip install -r requirements-lock.txt
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+matplotlib==3.11.2
+tueplots==0.2.5
+pyyaml==6.0.3
+pillow==13.0.0
+pytest==9.2.0

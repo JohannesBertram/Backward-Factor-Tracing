@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bft"
+version = "1.0.0"
+description = "Backward Factor Tracing: circuits from factorized weight-activation products"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["data", "logs", "*.md"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: tests over ~1.5 s (deselect with -m \"not slow\")"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/__init__.py" = ["F401"]
+"figures/*.py" = ["E741"]
