@@ -21,7 +21,7 @@ docs/
 
 ## Links and placeholders
 
-The site is served at <https://johannesbertram.github.io/Backward-Factor-Tracing/> (GitHub Pages, from the `docs/` folder of the main branch); the link preview (`og:image`, `twitter:image`) carries that address. One placeholder is left, marked `TODO` in `index.html`: the arXiv link (the "Paper on arXiv" button near the top, and the paper title and button of the "Paper and code" section; they are shown but do nothing until the paper is online).
+The site is served at <https://johannesbertram.github.io/Backward-Factor-Tracing/> (GitHub Pages, from the `docs/` folder of the main branch); the link preview (`og:image`, `twitter:image`) carries that address. The paper links (the "Paper on arXiv" button near the top, and the paper title and button of the "Paper and code" section) point to <https://arxiv.org/abs/2612.13196>.
 
 `assets/preview.png` (1200 × 630: title, paper, authors and the network figure at the split step) and the PNG icons were drawn once from `net.js` and the logo; redraw them if the figure or the logo changes.
 

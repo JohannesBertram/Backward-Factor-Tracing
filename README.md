@@ -1,6 +1,6 @@
 # Backward Factor Tracing (BFT)
 
-Code for the paper **"Discovering Circuits by Factorizing Weight–Activation Products"** by Johannes Bertram and Luciano Dyballa (AAAI 2027).
+Code for the paper **"Discovering Circuits by Factorizing Weight–Activation Products"** by Johannes Bertram and Luciano Dyballa (AAAI 2027). **[Paper on arXiv](https://arxiv.org/abs/2612.13196)**
 
 **[Project page](https://johannesbertram.github.io/Backward-Factor-Tracing/)**: an interactive walkthrough of the method and an explorer of the circuits of all five models.
 

@@ -30,15 +30,6 @@
 
 .byline { font-size: 15.5px; color: var(--muted); margin: 16px 0 0; }
 .paper-authors { font-size: 14.5px; color: var(--muted); }
-/* a link that has no address yet: looks like a link, does nothing */
-.pending { cursor: default; }
-a.paper-title.pending:hover { text-decoration: none; }
-.btn.pending { opacity: .6; }
-.btn.pending:hover { border-color: var(--border-2); }
-.soon {
-  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--faint); border: 1px solid var(--border-2); border-radius: 6px; padding: 0 5px;
-}
 
 /* ── prose ───────────────────────────────────────────────── */
 .prose { max-width: 720px; margin: 0 auto; padding: 36px 28px 20px; }
